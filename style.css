@@ -1,0 +1,121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Page background */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Input section */
+#input-sec {
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 16px;
+    display: flex;
+    gap: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    animation: pop 0.5s ease;
+}
+
+/* Number input */
+#number {
+    width: 180px;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    outline: none;
+    transition: 0.3s;
+}
+
+#number:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 8px rgba(106,17,203,0.4);
+}
+
+/* Check button */
+#check {
+    padding: 12px 28px;
+    font-size: 16px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#check:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37,117,252,0.5);
+}
+
+#check:active {
+    transform: scale(0.95);
+}
+
+/* Result section (transparent + hidden by default) */
+#answer {
+    margin-top: 22px;
+    width: 380px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 18px;
+    text-align: center;
+    line-height: 1.6;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.35s ease;
+}
+
+/* Show result */
+#answer.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Restart button */
+#answer button {
+    margin-top: 15px;
+    padding: 10px 26px;
+    font-size: 15px;
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: white;
+    border: none;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#answer button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 152, 0, 0.5);
+}
+
+/* Animations */
+@keyframes pop {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
